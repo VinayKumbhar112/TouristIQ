@@ -1,6 +1,7 @@
 import time
 import math
 import random
+import os
 from typing import List, Dict, Any, Optional, Tuple
 from app.engine.models import (
     TouristProfile,
@@ -16,6 +17,7 @@ from app.engine.detector import AnomalyDetector
 from app.engine.risk_engine import ContextualRiskEngine
 from app.engine.workflow import ResponseWorkflowManager
 from app.engine.store import IncidentStore
+from app.engine.sqlite_store import SQLiteIncidentStore
 
 # Coordinates seeded in Vasota Fort Trek / Koyna Wildlife Sanctuary / Bamnoli Corridor
 # Met Indavali (Trailhead): 17.6717, 73.7172 | Vasota Fort (Vyaghragad): 17.6633, 73.6969
@@ -118,7 +120,17 @@ class SimulationEngine:
         
         self.detector = AnomalyDetector()
         self.risk_engine = ContextualRiskEngine()
-        self.store = IncidentStore()
+        # Durable SQLite is the safe single-node default. JSON remains available
+        # for deterministic demos, while PostgreSQL is selected explicitly for
+        # multi-node deployments.
+        incident_store = os.getenv("TOURISTIQ_INCIDENT_STORE", "sqlite").lower()
+        if incident_store == "sqlite":
+            self.store = SQLiteIncidentStore()
+        elif incident_store == "postgres":
+            from app.postgres_repositories import PostgresIncidentStore
+            self.store = PostgresIncidentStore()
+        else:
+            self.store = IncidentStore()
         self.workflow = ResponseWorkflowManager(store=self.store)
         
         self.geofences: List[Geofence] = list(DEFAULT_GEOFENCES)

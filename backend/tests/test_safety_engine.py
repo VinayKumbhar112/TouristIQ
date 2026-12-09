@@ -97,6 +97,8 @@ def test_contextual_risk_scoring_compounding():
     score, level, reason, factors = ContextualRiskEngine.evaluate_risk(evidence_normal, tourist)
     assert score == 0.0
     assert level == "LOW"
+    assert factors["assessment"]["model_version"] == "rules-v2"
+    assert factors["assessment"]["confidence"] > 0
 
     # 2. Compound Risk: Off-route + Stationary + Danger Zone + Heavy Rain
     evidence_compound = {
@@ -111,6 +113,7 @@ def test_contextual_risk_scoring_compounding():
     assert score >= 75.0
     assert level == "CRITICAL"
     assert "Compound multi-hazard escalation" in reason
+    assert factors["assessment"]["policy_decision"] == "CRITICAL"
 
 def test_sos_immediate_override():
     tourist = TouristProfile(
@@ -127,6 +130,7 @@ def test_sos_immediate_override():
     assert score == 100.0
     assert level == "CRITICAL"
     assert "SOS" in reason
+    assert factors["assessment"]["policy_decision"] == "IMMEDIATE_EMERGENCY_RESPONSE"
 
 def test_simulation_engine_20_tourists():
     sim = SimulationEngine(seed=100)

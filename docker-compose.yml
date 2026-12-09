@@ -1,0 +1,72 @@
+services:
+  backend:
+    build:
+      context: ./backend
+    env_file:
+      - path: ${TOURISTIQ_ENV_FILE:-./backend/.env}
+        required: false
+    environment:
+      TOURISTIQ_STATE_DB: /var/lib/touristiq/tourist_state.db
+      TOURISTIQ_INCIDENT_STORE: sqlite
+      TOURISTIQ_INCIDENT_DB: /var/lib/touristiq/incidents.db
+      TOURISTIQ_REDIS_URL: redis://redis:6379/0
+      TOURISTIQ_REDIS_REQUIRED: ${TOURISTIQ_REDIS_REQUIRED:-true}
+      TOURISTIQ_REDIS_STREAM: ${TOURISTIQ_REDIS_STREAM:-touristiq:events}
+    volumes:
+      - touristiq-state:/var/lib/touristiq
+    ports:
+      - "8000:8000"
+    depends_on:
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+
+  outbox-worker:
+    build:
+      context: ./backend
+    env_file:
+      - path: ${TOURISTIQ_ENV_FILE:-./backend/.env}
+        required: false
+    environment:
+      TOURISTIQ_STATE_DB: /var/lib/touristiq/tourist_state.db
+      TOURISTIQ_REDIS_URL: redis://redis:6379/0
+    command: ["python", "-m", "app.outbox_worker"]
+    volumes:
+      - touristiq-state:/var/lib/touristiq
+    depends_on:
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+
+  redis:
+    image: redis:7.4-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - touristiq-redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  dashboard:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-http://localhost:8000}
+        VITE_WS_BASE_URL: ${VITE_WS_BASE_URL:-ws://localhost:8000}
+        VITE_OFFICER_TOKEN: ${VITE_OFFICER_TOKEN:-}
+        VITE_OIDC_AUTHORITY: ${VITE_OIDC_AUTHORITY:-}
+        VITE_OIDC_CLIENT_ID: ${VITE_OIDC_CLIENT_ID:-}
+        VITE_OIDC_REDIRECT_URI: ${VITE_OIDC_REDIRECT_URI:-}
+    ports:
+      - "8080:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  touristiq-state:
+  touristiq-redis:

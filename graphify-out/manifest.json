@@ -1,0 +1,860 @@
+{
+  "backend/app/__init__.py": {
+    "mtime": 1795098077.9955645,
+    "seen": 1796224979.222957,
+    "ast_hash": "c02678db3dfe32f432a6ce991fc2ebf7",
+    "semantic_hash": "c02678db3dfe32f432a6ce991fc2ebf7"
+  },
+  "backend/app/engine/__init__.py": {
+    "mtime": 1795098077.9956079,
+    "seen": 1796224979.2229655,
+    "ast_hash": "f15029f3d08c48968fc2f1b784472a4b",
+    "semantic_hash": "f15029f3d08c48968fc2f1b784472a4b"
+  },
+  "backend/app/engine/detector.py": {
+    "mtime": 1796228242.0056188,
+    "seen": 1796228264.1657536,
+    "ast_hash": "f27e4f35ea75c65ce3050c4a44948239",
+    "semantic_hash": ""
+  },
+  "backend/app/engine/geo.py": {
+    "mtime": 1795098077.9956446,
+    "seen": 1796224979.222972,
+    "ast_hash": "0945ecd3a4bcb6cd601305485302762d",
+    "semantic_hash": "0945ecd3a4bcb6cd601305485302762d"
+  },
+  "backend/app/engine/models.py": {
+    "mtime": 1796228615.853137,
+    "seen": 1796228646.5671551,
+    "ast_hash": "f56f7dc1642b72c8e48ac49e983808d4",
+    "semantic_hash": ""
+  },
+  "backend/app/engine/risk_engine.py": {
+    "mtime": 1796228241.9679806,
+    "seen": 1796228264.1658056,
+    "ast_hash": "695087a2bc53b54d2db3b459ef410016",
+    "semantic_hash": ""
+  },
+  "backend/app/engine/scenarios.py": {
+    "mtime": 1795098077.9956446,
+    "seen": 1796224979.222977,
+    "ast_hash": "f9a94ae153780d7f6627766bbbdae9ef",
+    "semantic_hash": "f9a94ae153780d7f6627766bbbdae9ef"
+  },
+  "backend/app/engine/simulation.py": {
+    "mtime": 1796229352.0950012,
+    "seen": 1796229514.0322692,
+    "ast_hash": "5bf70edac75e59d675ecd5bbdca379c3",
+    "semantic_hash": ""
+  },
+  "backend/app/engine/store.py": {
+    "mtime": 1796228810.0233653,
+    "seen": 1796228840.0652697,
+    "ast_hash": "ab15d00c534b7a396424845a904779c7",
+    "semantic_hash": ""
+  },
+  "backend/app/engine/workflow.py": {
+    "mtime": 1795098077.9956446,
+    "seen": 1796224979.2229817,
+    "ast_hash": "5ae03795fbaaceef888076e9088a2d96",
+    "semantic_hash": "5ae03795fbaaceef888076e9088a2d96"
+  },
+  "backend/app/main.py": {
+    "mtime": 1796231161.9273853,
+    "seen": 1796231191.747144,
+    "ast_hash": "4972b6f1f5d3dcc91d2901c30593673b",
+    "semantic_hash": ""
+  },
+  "backend/data/incidents_db.json": {
+    "mtime": 1796229317.471601,
+    "seen": 1796229514.03237,
+    "ast_hash": "7611bef8c4936b0b2ec89970af8b262f",
+    "semantic_hash": "7611bef8c4936b0b2ec89970af8b262f"
+  },
+  "backend/demo_engine.py": {
+    "mtime": 1795098077.9956446,
+    "seen": 1796224979.2229865,
+    "ast_hash": "d15cc175bb51680ab84f528f5dd06c4e",
+    "semantic_hash": "d15cc175bb51680ab84f528f5dd06c4e"
+  },
+  "backend/demo_workflow.py": {
+    "mtime": 1795098077.9956446,
+    "seen": 1796224979.2229881,
+    "ast_hash": "b2db7c1b3799fd05e7a5e8c59929d79a",
+    "semantic_hash": "b2db7c1b3799fd05e7a5e8c59929d79a"
+  },
+  "backend/pyproject.toml": {
+    "mtime": 1796228309.8540382,
+    "seen": 1796228343.5985332,
+    "ast_hash": "9fd680f691f239f83f65dbf771289d10",
+    "semantic_hash": ""
+  },
+  "backend/tests/__init__.py": {
+    "mtime": 1795098077.9956446,
+    "seen": 1796224979.222991,
+    "ast_hash": "1675af9cfbbfb7c65a58f2234fc24575",
+    "semantic_hash": "1675af9cfbbfb7c65a58f2234fc24575"
+  },
+  "backend/tests/test_custom_geofence.py": {
+    "mtime": 1796226694.4410694,
+    "seen": 1796226806.2761555,
+    "ast_hash": "c51da4b55d93940e164db8c96fce27a7",
+    "semantic_hash": ""
+  },
+  "backend/tests/test_eight_stage_scenario.py": {
+    "mtime": 1796226776.0082443,
+    "seen": 1796226806.2761574,
+    "ast_hash": "73ca63cab26c9b60966433dec381ecfd",
+    "semantic_hash": ""
+  },
+  "backend/tests/test_response_workflow.py": {
+    "mtime": 1795098077.9965115,
+    "seen": 1796224979.2229955,
+    "ast_hash": "f62c9bec638041b317f2960baa52139f",
+    "semantic_hash": "f62c9bec638041b317f2960baa52139f"
+  },
+  "backend/tests/test_safety_engine.py": {
+    "mtime": 1796228255.5377088,
+    "seen": 1796228264.1660473,
+    "ast_hash": "160dca69b25ec8a4d99aa017f43e6914",
+    "semantic_hash": ""
+  },
+  "backend/tests/test_scenarios_integration.py": {
+    "mtime": 1796226784.1693308,
+    "seen": 1796226806.2761624,
+    "ast_hash": "0b5a40de05fd9483f6a6d0cacd7d0e23",
+    "semantic_hash": ""
+  },
+  "frontend/.oxlintrc.json": {
+    "mtime": 1795098077.997129,
+    "seen": 1796224979.223,
+    "ast_hash": "029f4905006c1fffd96bc863e2d98d3e",
+    "semantic_hash": "029f4905006c1fffd96bc863e2d98d3e"
+  },
+  "frontend/package.json": {
+    "mtime": 1795098077.997129,
+    "seen": 1796224979.223002,
+    "ast_hash": "285877dae2195ecf40c90cb02903800b",
+    "semantic_hash": "285877dae2195ecf40c90cb02903800b"
+  },
+  "frontend/src/App.css": {
+    "mtime": 1795098077.9973416,
+    "seen": 1796224979.2230031,
+    "ast_hash": "efa60320f4ec2ac0dfc408a33d89eb49",
+    "semantic_hash": "efa60320f4ec2ac0dfc408a33d89eb49"
+  },
+  "frontend/src/App.tsx": {
+    "mtime": 1796230788.4969604,
+    "seen": 1796230838.1231055,
+    "ast_hash": "30f20503177a0ff8a0225e772c3e04b0",
+    "semantic_hash": ""
+  },
+  "frontend/src/components/BrandEmblem.tsx": {
+    "mtime": 1795098077.9974623,
+    "seen": 1796224979.2230065,
+    "ast_hash": "8e9a201b818864f41a347c4bfd6d923f",
+    "semantic_hash": "8e9a201b818864f41a347c4bfd6d923f"
+  },
+  "frontend/src/components/ControlRoomSidebar.tsx": {
+    "mtime": 1795098077.9975734,
+    "seen": 1796224979.2230082,
+    "ast_hash": "9a5d6c81605d9402a66b1b1b38a0a29e",
+    "semantic_hash": "9a5d6c81605d9402a66b1b1b38a0a29e"
+  },
+  "frontend/src/components/CustomGeofenceModal.tsx": {
+    "mtime": 1796226265.6317377,
+    "seen": 1796226595.6992502,
+    "ast_hash": "c6c8288ae321ec97d6cd466ae892f0ed",
+    "semantic_hash": ""
+  },
+  "frontend/src/components/DesignSystemUI.tsx": {
+    "mtime": 1795098077.9975734,
+    "seen": 1796224979.223011,
+    "ast_hash": "6540eb659c5411f33ff462a9a981549c",
+    "semantic_hash": "6540eb659c5411f33ff462a9a981549c"
+  },
+  "frontend/src/components/EvidencePanel.tsx": {
+    "mtime": 1796226272.8124344,
+    "seen": 1796226595.6992517,
+    "ast_hash": "ea10f7726aae9997c3eacb4b3be4301c",
+    "semantic_hash": ""
+  },
+  "frontend/src/components/HeaderControls.tsx": {
+    "mtime": 1796230788.4669604,
+    "seen": 1796230838.1232998,
+    "ast_hash": "ac0d7c96a930b0b4a5da9c5e01a8e285",
+    "semantic_hash": ""
+  },
+  "frontend/src/components/IncidentQueue.tsx": {
+    "mtime": 1795098077.9975734,
+    "seen": 1796224979.2230153,
+    "ast_hash": "b1ba0124e46e5a1dba995b3b4ffa1e2d",
+    "semantic_hash": "b1ba0124e46e5a1dba995b3b4ffa1e2d"
+  },
+  "frontend/src/components/ModuleViews.tsx": {
+    "mtime": 1795098077.9975734,
+    "seen": 1796224979.223017,
+    "ast_hash": "f23ea529c45955a420882e9027110250",
+    "semantic_hash": "f23ea529c45955a420882e9027110250"
+  },
+  "frontend/src/components/TacticalMap.tsx": {
+    "mtime": 1795098077.9975734,
+    "seen": 1796224979.2230184,
+    "ast_hash": "30931e2987fbce92ec58764bed7781be",
+    "semantic_hash": "30931e2987fbce92ec58764bed7781be"
+  },
+  "frontend/src/components/TouristCompanionModal.tsx": {
+    "mtime": 1796226265.6697361,
+    "seen": 1796226595.6992552,
+    "ast_hash": "97b89da82ad85f778df13f3494ac9357",
+    "semantic_hash": ""
+  },
+  "frontend/src/hooks/useSimulationWebSocket.ts": {
+    "mtime": 1796229911.5463793,
+    "seen": 1796229927.7842362,
+    "ast_hash": "f1830892d8864c1ce0514688c005bd56",
+    "semantic_hash": ""
+  },
+  "frontend/src/index.css": {
+    "mtime": 1795098077.9975734,
+    "seen": 1796224979.223023,
+    "ast_hash": "2c34e545fccc08a20bcf030d1fe8aa14",
+    "semantic_hash": "2c34e545fccc08a20bcf030d1fe8aa14"
+  },
+  "frontend/src/main.tsx": {
+    "mtime": 1795098077.9975734,
+    "seen": 1796224979.2230241,
+    "ast_hash": "561ca357c773acaa704e9582851ec0e0",
+    "semantic_hash": "561ca357c773acaa704e9582851ec0e0"
+  },
+  "frontend/src/types.ts": {
+    "mtime": 1795098077.9975734,
+    "seen": 1796224979.2230256,
+    "ast_hash": "fb863c1b53110cd1d413eed5a466b20d",
+    "semantic_hash": "fb863c1b53110cd1d413eed5a466b20d"
+  },
+  "frontend/tsconfig.app.json": {
+    "mtime": 1795098077.9975734,
+    "seen": 1796224979.223027,
+    "ast_hash": "5f2dafd737dea8a4ddcbb10f5113ac5a",
+    "semantic_hash": "5f2dafd737dea8a4ddcbb10f5113ac5a"
+  },
+  "frontend/tsconfig.json": {
+    "mtime": 1795098077.9975734,
+    "seen": 1796224979.2230282,
+    "ast_hash": "a3d39fa780ebff65444de257f291ce6c",
+    "semantic_hash": "a3d39fa780ebff65444de257f291ce6c"
+  },
+  "frontend/tsconfig.node.json": {
+    "mtime": 1795098077.9975734,
+    "seen": 1796224979.2230299,
+    "ast_hash": "f9cb81ddcea69ffdab672fc8c48dca66",
+    "semantic_hash": "f9cb81ddcea69ffdab672fc8c48dca66"
+  },
+  "frontend/vite.config.ts": {
+    "mtime": 1795098077.9975734,
+    "seen": 1796224979.2230313,
+    "ast_hash": "27aa6fc517f66ffe91b9520df4e07e2b",
+    "semantic_hash": "27aa6fc517f66ffe91b9520df4e07e2b"
+  },
+  "tourist_app/.expo/devices.json": {
+    "mtime": 1796124510.0,
+    "seen": 1796224979.2230341,
+    "ast_hash": "e5f6eb13c875f326cfd5915d3364614f",
+    "semantic_hash": "e5f6eb13c875f326cfd5915d3364614f"
+  },
+  "tourist_app/.expo/types/router.d.ts": {
+    "mtime": 1796145194.737989,
+    "seen": 1796224979.2230353,
+    "ast_hash": "8049c16e43b625dba2cd8f2959cf3c78",
+    "semantic_hash": "8049c16e43b625dba2cd8f2959cf3c78"
+  },
+  "tourist_app/app.config.ts": {
+    "mtime": 1796225716.9697168,
+    "seen": 1796226078.9430153,
+    "ast_hash": "e5a16f538eaaafee7bcef4e4e465755f",
+    "semantic_hash": ""
+  },
+  "tourist_app/app/_layout.tsx": {
+    "mtime": 1796124510.0,
+    "seen": 1796224979.2230384,
+    "ast_hash": "813b897ab4ca67d14c481a00d7235a69",
+    "semantic_hash": "813b897ab4ca67d14c481a00d7235a69"
+  },
+  "tourist_app/app/alerts/[id].tsx": {
+    "mtime": 1796124510.0,
+    "seen": 1796224979.2230396,
+    "ast_hash": "7d77dd8292459c7c1cb7adce3816e621",
+    "semantic_hash": "7d77dd8292459c7c1cb7adce3816e621"
+  },
+  "tourist_app/app/alerts/index.tsx": {
+    "mtime": 1796124510.0,
+    "seen": 1796224979.2230413,
+    "ast_hash": "f6f5128f896563994fdb9b1424a7f44c",
+    "semantic_hash": "f6f5128f896563994fdb9b1424a7f44c"
+  },
+  "tourist_app/app/auth/login.tsx": {
+    "mtime": 1796227004.7792175,
+    "seen": 1796227043.421621,
+    "ast_hash": "a7bd064377a4c8aa8f0d9481127f782e",
+    "semantic_hash": ""
+  },
+  "tourist_app/app/auth/register.tsx": {
+    "mtime": 1796124510.0,
+    "seen": 1796224979.2230442,
+    "ast_hash": "9eb494f6f50524cfab400299a20df61a",
+    "semantic_hash": "9eb494f6f50524cfab400299a20df61a"
+  },
+  "tourist_app/app/check-in/index.tsx": {
+    "mtime": 1796124510.0,
+    "seen": 1796224979.2230456,
+    "ast_hash": "437198e8579bb498728f8f5375fee362",
+    "semantic_hash": "437198e8579bb498728f8f5375fee362"
+  },
+  "tourist_app/app/home/index.tsx": {
+    "mtime": 1796124510.0,
+    "seen": 1796224979.223047,
+    "ast_hash": "60e19f3ccbe503033e0a1f841e4f74aa",
+    "semantic_hash": "60e19f3ccbe503033e0a1f841e4f74aa"
+  },
+  "tourist_app/app/index.tsx": {
+    "mtime": 1796124510.0,
+    "seen": 1796224979.2230484,
+    "ast_hash": "d3e9f7089eb813bcabb2b7e6bd84c697",
+    "semantic_hash": "d3e9f7089eb813bcabb2b7e6bd84c697"
+  },
+  "tourist_app/app/map/index.tsx": {
+    "mtime": 1796226896.7430806,
+    "seen": 1796226924.4387228,
+    "ast_hash": "e49cb620361f939af59483bd38f3b281",
+    "semantic_hash": ""
+  },
+  "tourist_app/app/offline.tsx": {
+    "mtime": 1796124510.0,
+    "seen": 1796224979.2230515,
+    "ast_hash": "f5665686cc8584d9fd1193b769db0965",
+    "semantic_hash": "f5665686cc8584d9fd1193b769db0965"
+  },
+  "tourist_app/app/onboarding/index.tsx": {
+    "mtime": 1796226971.7132225,
+    "seen": 1796227043.4216297,
+    "ast_hash": "d74efa443980d89a62c036896b3fe7da",
+    "semantic_hash": ""
+  },
+  "tourist_app/app/profile/index.tsx": {
+    "mtime": 1796124510.0,
+    "seen": 1796224979.223055,
+    "ast_hash": "24e70c540013a4d40cd5f29664970501",
+    "semantic_hash": "24e70c540013a4d40cd5f29664970501"
+  },
+  "tourist_app/app/settings/index.tsx": {
+    "mtime": 1796124510.0,
+    "seen": 1796224979.223056,
+    "ast_hash": "793452b45dd4a9e51e1ce2df5d1c25ce",
+    "semantic_hash": "793452b45dd4a9e51e1ce2df5d1c25ce"
+  },
+  "tourist_app/app/sos/index.tsx": {
+    "mtime": 1796124510.0,
+    "seen": 1796224979.2230577,
+    "ast_hash": "2d956608d2e177c01396ff61c41f659a",
+    "semantic_hash": "2d956608d2e177c01396ff61c41f659a"
+  },
+  "tourist_app/app/trip/active.tsx": {
+    "mtime": 1796230465.9792597,
+    "seen": 1796230532.8353577,
+    "ast_hash": "789495bfd02bd51d1b11e50a23e82c34",
+    "semantic_hash": ""
+  },
+  "tourist_app/app/trip/plan.tsx": {
+    "mtime": 1796124510.0,
+    "seen": 1796224979.2230604,
+    "ast_hash": "3824a0d2849f48740b8335378ee0e7ce",
+    "semantic_hash": "3824a0d2849f48740b8335378ee0e7ce"
+  },
+  "tourist_app/babel.config.js": {
+    "mtime": 1796124510.0,
+    "seen": 1796224979.223062,
+    "ast_hash": "8fc7a520543679a79421ba4e2dbcfe90",
+    "semantic_hash": "8fc7a520543679a79421ba4e2dbcfe90"
+  },
+  "tourist_app/metadata.json": {
+    "mtime": 1796124510.0,
+    "seen": 1796224979.2230635,
+    "ast_hash": "1672ec816ed9da557315d491bbf461a8",
+    "semantic_hash": "1672ec816ed9da557315d491bbf461a8"
+  },
+  "tourist_app/package.json": {
+    "mtime": 1796145043.8560326,
+    "seen": 1796224979.2230651,
+    "ast_hash": "c633c72bfe5e97784eddeb49ec255ad9",
+    "semantic_hash": "c633c72bfe5e97784eddeb49ec255ad9"
+  },
+  "tourist_app/server.ts": {
+    "mtime": 1796124510.0,
+    "seen": 1796224979.2230666,
+    "ast_hash": "d1ea1a227f9a1f89bbb19999205712ab",
+    "semantic_hash": "d1ea1a227f9a1f89bbb19999205712ab"
+  },
+  "tourist_app/src/api/adapter.ts": {
+    "mtime": 1796231239.6374428,
+    "seen": 1796231261.803213,
+    "ast_hash": "f6bee88c7ffed5b4162f0b94d3c4bfc6",
+    "semantic_hash": ""
+  },
+  "tourist_app/src/api/client.ts": {
+    "mtime": 1796230332.7018185,
+    "seen": 1796230361.790876,
+    "ast_hash": "20202d78ae738aff82883c70a9d7be4b",
+    "semantic_hash": ""
+  },
+  "tourist_app/src/api/wsClient.ts": {
+    "mtime": 1796231010.4982471,
+    "seen": 1796231017.0094,
+    "ast_hash": "41b36d6a851a154ac7d5b59fc24aa9bf",
+    "semantic_hash": ""
+  },
+  "tourist_app/src/components/BottomNavBar.tsx": {
+    "mtime": 1796124510.0,
+    "seen": 1796224979.223073,
+    "ast_hash": "51cd0b66e1b5286e3f0e9bfa88fa53a5",
+    "semantic_hash": "51cd0b66e1b5286e3f0e9bfa88fa53a5"
+  },
+  "tourist_app/src/components/DangerAlertModal.tsx": {
+    "mtime": 1796124510.0,
+    "seen": 1796224979.2230747,
+    "ast_hash": "4fc4e55d3f71c33fd92e93d5f2c4c044",
+    "semantic_hash": "4fc4e55d3f71c33fd92e93d5f2c4c044"
+  },
+  "tourist_app/src/components/DemoModeBanner.tsx": {
+    "mtime": 1796124510.0,
+    "seen": 1796224979.2230763,
+    "ast_hash": "addcb7063104238b2401619df83dc291",
+    "semantic_hash": "addcb7063104238b2401619df83dc291"
+  },
+  "tourist_app/src/components/ErrorActionBanner.tsx": {
+    "mtime": 1796124510.0,
+    "seen": 1796224979.2230775,
+    "ast_hash": "a16896686d8cb2df4af994ed53f3b63d",
+    "semantic_hash": "a16896686d8cb2df4af994ed53f3b63d"
+  },
+  "tourist_app/src/components/InfoCard.tsx": {
+    "mtime": 1796124510.0,
+    "seen": 1796224979.2230792,
+    "ast_hash": "ca759a86a5262dd7237f6c59b7af7a92",
+    "semantic_hash": "ca759a86a5262dd7237f6c59b7af7a92"
+  },
+  "tourist_app/src/components/PrimaryButton.tsx": {
+    "mtime": 1796124510.0,
+    "seen": 1796224979.2230806,
+    "ast_hash": "a51507638315a18822d8a0c64d2e77d1",
+    "semantic_hash": "a51507638315a18822d8a0c64d2e77d1"
+  },
+  "tourist_app/src/components/SOSButton.tsx": {
+    "mtime": 1796124510.0,
+    "seen": 1796224979.2230825,
+    "ast_hash": "368a9fe16570ab100aeea673b5e06461",
+    "semantic_hash": "368a9fe16570ab100aeea673b5e06461"
+  },
+  "tourist_app/src/components/SafetyMapSvg.tsx": {
+    "mtime": 1796226886.1330404,
+    "seen": 1796226924.4387403,
+    "ast_hash": "ff220b2606b344955fdfb394573c3b47",
+    "semantic_hash": ""
+  },
+  "tourist_app/src/components/SafetyMapView.native.tsx": {
+    "mtime": 1796226886.1010404,
+    "seen": 1796226924.438741,
+    "ast_hash": "fcdaa10ae1809fb3713f0a7ad2cad3ad",
+    "semantic_hash": ""
+  },
+  "tourist_app/src/components/SafetyMapView.tsx": {
+    "mtime": 1796124510.0,
+    "seen": 1796224979.223087,
+    "ast_hash": "b98e9d989fabe8da2fdf73d28e0d7324",
+    "semantic_hash": "b98e9d989fabe8da2fdf73d28e0d7324"
+  },
+  "tourist_app/src/components/SafetyMapView.web.tsx": {
+    "mtime": 1796226877.0390017,
+    "seen": 1796226924.4387426,
+    "ast_hash": "76e4e9e5a0415843ea47a0516ca2af53",
+    "semantic_hash": ""
+  },
+  "tourist_app/src/components/SafetyStatusBadge.tsx": {
+    "mtime": 1796124510.0,
+    "seen": 1796224979.2230904,
+    "ast_hash": "524581b32210785a820069a108d0a197",
+    "semantic_hash": "524581b32210785a820069a108d0a197"
+  },
+  "tourist_app/src/components/leaflet.css": {
+    "mtime": 1796145087.6655192,
+    "seen": 1796224979.2230923,
+    "ast_hash": "ce062bf8e96d49fbda27524eccc0ff71",
+    "semantic_hash": "ce062bf8e96d49fbda27524eccc0ff71"
+  },
+  "tourist_app/src/components/mapShared.ts": {
+    "mtime": 1796226852.836877,
+    "seen": 1796226924.438745,
+    "ast_hash": "a5ff38111bb3d5ad77ba9389fb6ad154",
+    "semantic_hash": ""
+  },
+  "tourist_app/src/constants/config.ts": {
+    "mtime": 1796225716.997718,
+    "seen": 1796226078.943046,
+    "ast_hash": "de8ef448ebcf61e000189bd179a2b066",
+    "semantic_hash": ""
+  },
+  "tourist_app/src/constants/demoData.ts": {
+    "mtime": 1796124510.0,
+    "seen": 1796224979.2230964,
+    "ast_hash": "f67549d6cfd6239f796c7d2c00630eae",
+    "semantic_hash": "f67549d6cfd6239f796c7d2c00630eae"
+  },
+  "tourist_app/src/features/safety/safetyMonitor.ts": {
+    "mtime": 1796230610.2366264,
+    "seen": 1796230680.127967,
+    "ast_hash": "56e387f07283367ea2a65ed7940eecfe",
+    "semantic_hash": ""
+  },
+  "tourist_app/src/hooks/useSafetyRuntime.ts": {
+    "mtime": 1796230913.8991368,
+    "seen": 1796230942.3437512,
+    "ast_hash": "b28317fbda8f6f9378ee3d3fd31a347a",
+    "semantic_hash": ""
+  },
+  "tourist_app/src/i18n/en.ts": {
+    "mtime": 1796124510.0,
+    "seen": 1796224979.223102,
+    "ast_hash": "458728c6244f2a9be526a203a65231dc",
+    "semantic_hash": "458728c6244f2a9be526a203a65231dc"
+  },
+  "tourist_app/src/i18n/hi.ts": {
+    "mtime": 1796124510.0,
+    "seen": 1796224979.2231033,
+    "ast_hash": "c0456cdf5f80488111f030ea9bcbe3e8",
+    "semantic_hash": "c0456cdf5f80488111f030ea9bcbe3e8"
+  },
+  "tourist_app/src/i18n/index.ts": {
+    "mtime": 1796124510.0,
+    "seen": 1796224979.2231045,
+    "ast_hash": "d9f98b2a49f59fb404f2d6b39243828f",
+    "semantic_hash": "d9f98b2a49f59fb404f2d6b39243828f"
+  },
+  "tourist_app/src/i18n/mr.ts": {
+    "mtime": 1796124510.0,
+    "seen": 1796224979.223106,
+    "ast_hash": "acfb48e2a5d9bf619d37f95241c58517",
+    "semantic_hash": "acfb48e2a5d9bf619d37f95241c58517"
+  },
+  "tourist_app/src/services/emergency/deviceActions.ts": {
+    "mtime": 1796124510.0,
+    "seen": 1796224979.223107,
+    "ast_hash": "6b3e1845a2ec6738fb280037bd130b00",
+    "semantic_hash": "6b3e1845a2ec6738fb280037bd130b00"
+  },
+  "tourist_app/src/services/location/locationService.ts": {
+    "mtime": 1796124510.0,
+    "seen": 1796224979.2231083,
+    "ast_hash": "ca1a740575ebc2d440055163a40f601d",
+    "semantic_hash": "ca1a740575ebc2d440055163a40f601d"
+  },
+  "tourist_app/src/services/network/connectivityService.ts": {
+    "mtime": 1796124510.0,
+    "seen": 1796224979.22311,
+    "ast_hash": "10cb1e1e14fe28a7d78a834068191e28",
+    "semantic_hash": "10cb1e1e14fe28a7d78a834068191e28"
+  },
+  "tourist_app/src/services/notifications/alertFeedbackService.ts": {
+    "mtime": 1796124510.0,
+    "seen": 1796224979.2231114,
+    "ast_hash": "f9a9e3e337bfa7c65f60f3251378980d",
+    "semantic_hash": "f9a9e3e337bfa7c65f60f3251378980d"
+  },
+  "tourist_app/src/services/storage/database.native.ts": {
+    "mtime": 1796229239.442156,
+    "seen": 1796229293.2197268,
+    "ast_hash": "a65d630ebc6e8e56684a4b5dd8da2e7b",
+    "semantic_hash": ""
+  },
+  "tourist_app/src/services/storage/database.ts": {
+    "mtime": 1796124510.0,
+    "seen": 1796224979.2231143,
+    "ast_hash": "f6c09a9145bb561faa32fa31f1208fc5",
+    "semantic_hash": "f6c09a9145bb561faa32fa31f1208fc5"
+  },
+  "tourist_app/src/services/storage/database.web.ts": {
+    "mtime": 1796229243.651151,
+    "seen": 1796229293.2197459,
+    "ast_hash": "5d1e34f8c3422448f5711bda3e53d5ac",
+    "semantic_hash": ""
+  },
+  "tourist_app/src/services/storage/databaseTypes.ts": {
+    "mtime": 1796229230.9933171,
+    "seen": 1796229293.2197466,
+    "ast_hash": "7e23bcffc0428b1b4ee30fc5dc422039",
+    "semantic_hash": ""
+  },
+  "tourist_app/src/services/storage/secureStorage.ts": {
+    "mtime": 1796230599.7036028,
+    "seen": 1796230680.1282015,
+    "ast_hash": "0ca14d8cf65b137d0bc138bc5813867d",
+    "semantic_hash": ""
+  },
+  "tourist_app/src/services/sync/offlineSyncService.ts": {
+    "mtime": 1796230031.697287,
+    "seen": 1796230054.8279674,
+    "ast_hash": "b60d3e44a0df6b54fe079243c20c7adc",
+    "semantic_hash": ""
+  },
+  "tourist_app/src/store/useAppStore.ts": {
+    "mtime": 1796231239.672443,
+    "seen": 1796231261.804175,
+    "ast_hash": "27b09597435a4b17c720cceef9a29984",
+    "semantic_hash": ""
+  },
+  "tourist_app/src/theme/ThemeContext.tsx": {
+    "mtime": 1796124510.0,
+    "seen": 1796224979.2231228,
+    "ast_hash": "fcd1f4abe3d3c060409ddfc3f3a370be",
+    "semantic_hash": "fcd1f4abe3d3c060409ddfc3f3a370be"
+  },
+  "tourist_app/src/theme/tokens.ts": {
+    "mtime": 1796124510.0,
+    "seen": 1796224979.2231245,
+    "ast_hash": "86b3f1b2a3463e113f90c95d5b5cbe54",
+    "semantic_hash": "86b3f1b2a3463e113f90c95d5b5cbe54"
+  },
+  "tourist_app/src/types/models.ts": {
+    "mtime": 1796230615.0136368,
+    "seen": 1796230680.1282556,
+    "ast_hash": "7e5397f7f301b62cca962ffc340bfe03",
+    "semantic_hash": ""
+  },
+  "tourist_app/src/utils/alerts.ts": {
+    "mtime": 1796124510.0,
+    "seen": 1796224979.2231278,
+    "ast_hash": "f7fd37ced382271582f77f6ba0c33843",
+    "semantic_hash": "f7fd37ced382271582f77f6ba0c33843"
+  },
+  "tourist_app/src/utils/backoff.ts": {
+    "mtime": 1796124510.0,
+    "seen": 1796224979.2231293,
+    "ast_hash": "9402dc8e154e4ff113b12a64bbb75b51",
+    "semantic_hash": "9402dc8e154e4ff113b12a64bbb75b51"
+  },
+  "tourist_app/src/utils/geo.ts": {
+    "mtime": 1796124510.0,
+    "seen": 1796224979.223131,
+    "ast_hash": "d8867414920fa05bcea02497f0ce55dd",
+    "semantic_hash": "d8867414920fa05bcea02497f0ce55dd"
+  },
+  "tourist_app/src/utils/ids.ts": {
+    "mtime": 1796124510.0,
+    "seen": 1796224979.2231321,
+    "ast_hash": "d868b6893efa489cb3bd47b5ad17bdbe",
+    "semantic_hash": "d868b6893efa489cb3bd47b5ad17bdbe"
+  },
+  "tourist_app/src/utils/sos.ts": {
+    "mtime": 1796230615.071637,
+    "seen": 1796230680.128322,
+    "ast_hash": "b1b9795c42701f096df853e5ff1cfc91",
+    "semantic_hash": ""
+  },
+  "tourist_app/src/utils/validation.ts": {
+    "mtime": 1796124510.0,
+    "seen": 1796224979.2231352,
+    "ast_hash": "f03babb971e33fbd7bd9dc9f94c32c84",
+    "semantic_hash": "f03babb971e33fbd7bd9dc9f94c32c84"
+  },
+  "tourist_app/tests/safety.test.ts": {
+    "mtime": 1796231244.5164464,
+    "seen": 1796231261.8044367,
+    "ast_hash": "da8c956c19f872c01fd0f612079bb50f",
+    "semantic_hash": ""
+  },
+  "tourist_app/tsconfig.json": {
+    "mtime": 1796124510.0,
+    "seen": 1796224979.2231383,
+    "ast_hash": "b3237d8a46b4ef6a500f550c087d8214",
+    "semantic_hash": "b3237d8a46b4ef6a500f550c087d8214"
+  },
+  "tourist_app/vitest.config.mts": {
+    "mtime": 1796124510.0,
+    "seen": 1796224979.2231398,
+    "ast_hash": "e43b696f0d982f501976c47946818c84",
+    "semantic_hash": "e43b696f0d982f501976c47946818c84"
+  },
+  "README.md": {
+    "mtime": 1795098077.9950032,
+    "seen": 1796224979.2231417,
+    "ast_hash": "76450aae31ac5adffdcd86bb57289afd",
+    "semantic_hash": "76450aae31ac5adffdcd86bb57289afd"
+  },
+  "frontend/README.md": {
+    "mtime": 1795098077.997129,
+    "seen": 1796224979.2231433,
+    "ast_hash": "10495bfcc6c568eca4dab6dd5df795d3",
+    "semantic_hash": "10495bfcc6c568eca4dab6dd5df795d3"
+  },
+  "frontend/index.html": {
+    "mtime": 1795098077.997129,
+    "seen": 1796224979.223145,
+    "ast_hash": "bca332337d54e57015c190cde682b247",
+    "semantic_hash": "bca332337d54e57015c190cde682b247"
+  },
+  "tourist_app/.expo/README.md": {
+    "mtime": 1796124510.0,
+    "seen": 1796224979.2231503,
+    "ast_hash": "a7c2b7fea86b2a2559e471f999e478f1",
+    "semantic_hash": "a7c2b7fea86b2a2559e471f999e478f1"
+  },
+  "tourist_app/README.md": {
+    "mtime": 1796124510.0,
+    "seen": 1796224979.223152,
+    "ast_hash": "b46d7708aa5d4dcd31491a686fdb2cf4",
+    "semantic_hash": "b46d7708aa5d4dcd31491a686fdb2cf4"
+  },
+  "tourist_app/docs/ANDROID_IOS_SETUP.md": {
+    "mtime": 1796124510.0,
+    "seen": 1796224979.2231536,
+    "ast_hash": "61787608becb5df0928964600d69a3b1",
+    "semantic_hash": "61787608becb5df0928964600d69a3b1"
+  },
+  "tourist_app/docs/BACKEND_CONTRACT.md": {
+    "mtime": 1796230926.8221526,
+    "seen": 1796230942.3442957,
+    "ast_hash": "6f8dc0c3f60fa639bd9f76aeaad1dd8e",
+    "semantic_hash": ""
+  },
+  "tourist_app/docs/PERMISSIONS_AND_BUILDS.md": {
+    "mtime": 1796124510.0,
+    "seen": 1796224979.2231574,
+    "ast_hash": "96a079cb130164a1eb5c66937aa58412",
+    "semantic_hash": "96a079cb130164a1eb5c66937aa58412"
+  },
+  "frontend/src/assets/hero.png": {
+    "mtime": 1795098077.9974017,
+    "seen": 1796224979.2231588,
+    "ast_hash": "aead493361b27e7510691c5d7072dfc1",
+    "semantic_hash": "aead493361b27e7510691c5d7072dfc1"
+  },
+  "frontend/src/assets/react.svg": {
+    "mtime": 1795098077.9974623,
+    "seen": 1796224979.2231603,
+    "ast_hash": "f0402b67b6ce880f65666bb49e841696",
+    "semantic_hash": "f0402b67b6ce880f65666bb49e841696"
+  },
+  "frontend/src/assets/vite.svg": {
+    "mtime": 1795098077.9974623,
+    "seen": 1796224979.2231615,
+    "ast_hash": "9960a24288958394ac50e57ff638b036",
+    "semantic_hash": "9960a24288958394ac50e57ff638b036"
+  },
+  "backend/tests/test_tourist_api.py": {
+    "mtime": 1796231175.0693958,
+    "seen": 1796231191.7473507,
+    "ast_hash": "70c6e88c88bb8cdb7a3e40e1197a5cca",
+    "semantic_hash": ""
+  },
+  "frontend/src/config.ts": {
+    "mtime": 1796229969.8478463,
+    "seen": 1796229978.4263656,
+    "ast_hash": "0eab553686d3f6e8c4fafac0edba0954",
+    "semantic_hash": ""
+  },
+  "docs/PRODUCTION_ROADMAP.md": {
+    "mtime": 1796231258.6984558,
+    "seen": 1796231261.804529,
+    "ast_hash": "12cb2a4109bf1f57440d28409df41a3b",
+    "semantic_hash": ""
+  },
+  "frontend/public/favicon.svg": {
+    "mtime": 1795098077.997129,
+    "seen": 1796226078.9430785,
+    "ast_hash": "d50722d12458cbc7d16c61570551155c",
+    "semantic_hash": ""
+  },
+  "frontend/public/icons.svg": {
+    "mtime": 1795098077.9973416,
+    "seen": 1796226078.9430792,
+    "ast_hash": "3b4fcfcf393eca4d264dca4a4663bc37",
+    "semantic_hash": ""
+  },
+  "backend/app/engine/sqlite_store.py": {
+    "mtime": 1796228810.052365,
+    "seen": 1796228840.0652685,
+    "ast_hash": "e52675a4d7251c08b542f99729146487",
+    "semantic_hash": ""
+  },
+  "backend/app/tourist_repository.py": {
+    "mtime": 1796230184.7201757,
+    "seen": 1796230286.3599365,
+    "ast_hash": "9c19bc56d414e7f4e0414db0f0c8a13f",
+    "semantic_hash": ""
+  },
+  "backend/tests/test_sqlite_store.py": {
+    "mtime": 1796229358.053992,
+    "seen": 1796229514.032514,
+    "ast_hash": "8df796f3ac6d0b1b1d586e4440446518",
+    "semantic_hash": ""
+  },
+  "docker-compose.yml": {
+    "mtime": 1796229828.4646158,
+    "seen": 1796229927.7839193,
+    "ast_hash": "456b92bf864603b549a04515c485cf52",
+    "semantic_hash": ""
+  },
+  "docs/DEPLOYMENT.md": {
+    "mtime": 1796230926.7791526,
+    "seen": 1796230942.3442225,
+    "ast_hash": "489fa50e159fcde503b0f062068aba88",
+    "semantic_hash": ""
+  },
+  "backend/app/postgres_repositories.py": {
+    "mtime": 1796230184.750176,
+    "seen": 1796230286.3599353,
+    "ast_hash": "61d27535346b84914c385e5d516fe692",
+    "semantic_hash": ""
+  },
+  "frontend/src/auth.ts": {
+    "mtime": 1796227880.4956355,
+    "seen": 1796227956.616117,
+    "ast_hash": "ae36d98032a87c16cc1de6172733b149",
+    "semantic_hash": ""
+  },
+  "backend/app/outbox_worker.py": {
+    "mtime": 1796228686.237252,
+    "seen": 1796228712.0493073,
+    "ast_hash": "f2bdff4d58bedde078c66fc76059f558",
+    "semantic_hash": ""
+  },
+  ".github/workflows/ci.yml": {
+    "mtime": 1796228965.0034337,
+    "seen": 1796228974.8615315,
+    "ast_hash": "bfbbce2175ed6afc074748e0dcb7d090",
+    "semantic_hash": ""
+  },
+  "scripts/production_smoke.py": {
+    "mtime": 1796230120.3478336,
+    "seen": 1796230127.2407157,
+    "ast_hash": "68843e53bdfdb57a15f2fa6c082ade0f",
+    "semantic_hash": ""
+  },
+  "backend/package-lock.json": {
+    "mtime": 1795098146.6788805,
+    "seen": 1796226078.943084,
+    "ast_hash": "825aeec297aab12151cc90c7ae803b59",
+    "semantic_hash": ""
+  },
+  "frontend/package-lock.json": {
+    "mtime": 1795098132.9067223,
+    "seen": 1796226078.9430847,
+    "ast_hash": "238e44b4cec62a7c7ae39011154005d7",
+    "semantic_hash": ""
+  },
+  "tourist_app/package-lock.json": {
+    "mtime": 1796145044.0549955,
+    "seen": 1796226078.9430852,
+    "ast_hash": "6eaf0c01e9c55a47bc95af888f9c8b6e",
+    "semantic_hash": ""
+  }
+}

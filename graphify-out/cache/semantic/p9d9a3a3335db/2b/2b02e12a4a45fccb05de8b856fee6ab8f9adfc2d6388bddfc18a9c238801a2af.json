@@ -1,0 +1,1 @@
+{"nodes": [{"id": "frontend_public_icons_sprite", "label": "Social and documentation SVG symbol sprite", "file_type": "image", "source_file": "frontend/public/icons.svg", "source_location": null, "_origin": "semantic", "inspection": "SVG source inspected; full visual rendering not verified"}], "edges": [], "hyperedges": [], "partial": true}

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   Users,
   AlertOctagon,
@@ -14,6 +14,7 @@ import {
 import type { SimulationState } from '../types';
 import { MetricCard } from './DesignSystemUI';
 import { BrandEmblem } from './BrandEmblem';
+import { apiUrl, officerHeaders } from '../config';
 
 interface HeaderControlsProps {
   state: SimulationState | null;
@@ -22,6 +23,7 @@ interface HeaderControlsProps {
   onTriggerScenario: (name: string) => void;
   onOpenTouristCompanion: () => void;
   onStageAction: (action: string, stage?: number) => void;
+  onExportAudit: () => void;
 }
 
 export const HeaderControls: React.FC<HeaderControlsProps> = ({
@@ -30,7 +32,8 @@ export const HeaderControls: React.FC<HeaderControlsProps> = ({
   onRefresh,
   onTriggerScenario,
   onOpenTouristCompanion,
-  onStageAction
+  onStageAction,
+  onExportAudit
 }) => {
   const stats = state?.stats || {
     total_tourists: 0,
@@ -43,9 +46,9 @@ export const HeaderControls: React.FC<HeaderControlsProps> = ({
 
   const handleSimAction = async (action: string, speed?: number) => {
     try {
-      await fetch('http://localhost:8000/api/simulation/control', {
+      await fetch(apiUrl('/api/simulation/control'), {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: officerHeaders({ 'Content-Type': 'application/json' }),
         body: JSON.stringify({ action, speed })
       });
       onRefresh();
@@ -54,7 +57,8 @@ export const HeaderControls: React.FC<HeaderControlsProps> = ({
     }
   };
 
-  const simDate = state?.sim_time ? new Date(state.sim_time * 1000) : new Date();
+  const [fallbackNow] = useState(() => new Date());
+  const simDate = state?.sim_time ? new Date(state.sim_time * 1000) : fallbackNow;
 
   return (
     <div className="space-y-3.5">
@@ -139,6 +143,12 @@ export const HeaderControls: React.FC<HeaderControlsProps> = ({
           >
             <Smartphone className="w-3.5 h-3.5" />
             <span>Tourist Mobile</span>
+          </button>
+          <button
+            onClick={onExportAudit}
+            className="px-3 py-1.5 text-xs font-bold rounded-lg bg-white text-[#1D2939] border border-[#DCE3EC] hover:bg-slate-50 transition-all cursor-pointer"
+          >
+            Export Audit
           </button>
         </div>
       </header>

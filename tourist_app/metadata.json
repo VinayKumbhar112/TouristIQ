@@ -1,0 +1,6 @@
+{
+  "name": "TouristIQ Tourist",
+  "description": "Offline-first tourist safety, geofence warning, and emergency SOS mobile application for remote treks, forests, waterfalls, and wildlife sanctuaries.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

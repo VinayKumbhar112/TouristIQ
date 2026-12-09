@@ -1,3 +1,4 @@
+import os
 from typing import Dict, Any, Tuple
 from app.engine.models import TouristProfile
 
@@ -21,6 +22,25 @@ class ContextualRiskEngine:
     WEIGHT_RESTRICTED_GEOFENCE = 25.0
     WEIGHT_WEATHER_HAZARD = 15.0
     WEIGHT_SIGNAL_LOSS = 20.0
+    MODEL_VERSION = os.getenv("TOURISTIQ_RISK_MODEL_VERSION", "rules-v2")
+
+    @classmethod
+    def _confidence(cls, evidence: Dict[str, Any]) -> float:
+        """Estimate evidence quality separately from risk severity."""
+        confidence = 0.95
+        if evidence.get("signal_status") == "LOST":
+            confidence -= 0.30
+        elif evidence.get("signal_status") == "DELAYED":
+            confidence -= 0.15
+        accuracy = evidence.get("accuracy_meters")
+        if isinstance(accuracy, (int, float)):
+            if accuracy > 100:
+                confidence -= 0.25
+            elif accuracy > 30:
+                confidence -= 0.10
+        if not evidence.get("active_geofences") and evidence.get("route_deviation_meters") is None:
+            confidence -= 0.20
+        return round(max(0.25, min(0.99, confidence)), 2)
 
     @classmethod
     def evaluate_risk(cls, evidence: Dict[str, Any], tourist_profile: TouristProfile) -> Tuple[float, str, str, Dict[str, Any]]:
@@ -36,7 +56,12 @@ class ContextualRiskEngine:
                 "Immediate SOS distress button triggered by tourist",
                 {
                     "sos_triggered": 100.0,
-                    "reason": "Emergency SOS manual broadcast"
+                    "reason": "Emergency SOS manual broadcast",
+                    "assessment": {
+                        "model_version": cls.MODEL_VERSION,
+                        "confidence": 1.0,
+                        "policy_decision": "IMMEDIATE_EMERGENCY_RESPONSE",
+                    },
                 }
             )
 
@@ -141,5 +166,13 @@ class ContextualRiskEngine:
             level = "LOW"
 
         reason = "; ".join(reason_parts) if reason_parts else "Normal progression along designated corridor"
+
+        confidence = cls._confidence(evidence)
+        factors["assessment"] = {
+            "model_version": cls.MODEL_VERSION,
+            "confidence": confidence,
+            "policy_decision": level,
+            "evidence_quality": "DEGRADED" if confidence < 0.6 else "SUFFICIENT",
+        }
 
         return score, level, reason, factors

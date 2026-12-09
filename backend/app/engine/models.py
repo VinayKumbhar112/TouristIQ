@@ -40,6 +40,7 @@ class PlannedRoute(BaseModel):
 class TouristProfile(BaseModel):
     tourist_id: str
     name: str
+    jurisdiction: str = "SATARA"
     nationality: str
     age: int
     persona_type: Literal["trekker", "family", "explorer", "casual"]
@@ -72,6 +73,7 @@ class Incident(BaseModel):
     incident_id: str
     tourist_id: str
     tourist_name: str
+    jurisdiction: str = "SATARA"
     type: Literal["ROUTE_DEVIATION", "PROLONGED_INACTIVITY", "GEOFENCE_BREACH", "SIGNAL_LOSS", "WEATHER_HAZARD", "SOS_EMERGENCY", "MULTI_FACTOR_RISK", "CROWD_SURGE", "ASSISTANCE_REQUEST"]
     severity: Literal["LOW", "MEDIUM", "HIGH", "CRITICAL"]
     risk_score: float

@@ -1,0 +1,1 @@
+{"nodes": [{"id": "frontend_public_favicon_brand", "label": "Shield and location pin SVG brand", "file_type": "image", "source_file": "frontend/public/favicon.svg", "source_location": null, "_origin": "semantic", "inspection": "SVG source inspected; raster rendering failed"}], "edges": [], "hyperedges": [], "partial": true}

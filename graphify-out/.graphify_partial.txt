@@ -1,0 +1,2 @@
+/home/sujal/Desktop/TouristIQ/frontend/public/favicon.svg
+/home/sujal/Desktop/TouristIQ/frontend/public/icons.svg

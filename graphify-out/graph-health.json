@@ -1,0 +1,204 @@
+{
+  "node_count": 950,
+  "unverified_node_count": 0,
+  "raw_edge_count": 2547,
+  "non_object_edges": 0,
+  "missing_endpoint_edges": 0,
+  "dangling_endpoint_edges": 49,
+  "external_reference_edges": 65,
+  "self_loop_edges": 1,
+  "valid_candidate_edges": 2433,
+  "exact_duplicate_edges": 0,
+  "directed_unique_endpoint_pairs": 2370,
+  "directed_same_endpoint_collapsed_edges": 63,
+  "undirected_unique_endpoint_pairs": 2370,
+  "undirected_same_endpoint_collapsed_edges": 63,
+  "same_endpoint_group_count": 62,
+  "relation_variant_groups": 54,
+  "source_file_variant_groups": 0,
+  "source_location_variant_groups": 6,
+  "context_variant_groups": 8,
+  "post_build_graph_type": "Graph",
+  "post_build_node_count": 978,
+  "post_build_edge_count": 2477,
+  "post_build_error": "",
+  "producer_suppression": {
+    "path": "/home/sujal/.local/share/uv/tools/graphifyy/lib/python3.14/site-packages/graphify/extract.py",
+    "total_sites": 12,
+    "sites": [
+      {
+        "line": 2066,
+        "name": "seen_ids",
+        "tuple_arity": 0,
+        "sample": "seen_ids = {n[\"id\"] for n in nodes}"
+      },
+      {
+        "line": 2762,
+        "name": "seen_ids",
+        "tuple_arity": 0,
+        "sample": "seen_ids = {n[\"id\"] for n in nodes}"
+      },
+      {
+        "line": 2764,
+        "name": "seen_doc_refs",
+        "tuple_arity": 0,
+        "sample": "seen_doc_refs: set[str] = set()"
+      },
+      {
+        "line": 3390,
+        "name": "seen_ids",
+        "tuple_arity": 0,
+        "sample": "seen_ids: set[str] = {n[\"id\"] for n in nodes}"
+      },
+      {
+        "line": 3537,
+        "name": "seen_ids",
+        "tuple_arity": 0,
+        "sample": "seen_ids = {n.get(\"id\") for n in nodes}"
+      },
+      {
+        "line": 5834,
+        "name": "seen_keys",
+        "tuple_arity": 0,
+        "sample": "seen_keys: set[tuple] = set()"
+      },
+      {
+        "line": 6020,
+        "name": "seen_keys",
+        "tuple_arity": 0,
+        "sample": "seen_keys: set[tuple] = set()"
+      },
+      {
+        "line": 11049,
+        "name": "seen_ids",
+        "tuple_arity": 0,
+        "sample": "seen_ids: set[str] = set()"
+      },
+      {
+        "line": 11157,
+        "name": "seen_ids",
+        "tuple_arity": 0,
+        "sample": "seen_ids: set[str] = set()"
+      },
+      {
+        "line": 11236,
+        "name": "seen_ids",
+        "tuple_arity": 0,
+        "sample": "seen_ids: set[str] = set()"
+      },
+      {
+        "line": 11761,
+        "name": "seen_ids",
+        "tuple_arity": 0,
+        "sample": "seen_ids: set[str] = set()"
+      },
+      {
+        "line": 11762,
+        "name": "seen_edges",
+        "tuple_arity": 4,
+        "sample": "seen_edges: set[tuple[str, str, str, str | None]] = set()"
+      }
+    ],
+    "error": ""
+  },
+  "examples": [
+    {
+      "source": "backend_app_engine_simulation_generate_route_waypoints",
+      "target": "backend_app_engine_models_coordinates",
+      "edge_count": 3,
+      "relations": [
+        "calls",
+        "references",
+        "uses"
+      ],
+      "source_files": [
+        "backend/app/engine/simulation.py"
+      ],
+      "source_locations": [
+        "L100",
+        "L91"
+      ],
+      "contexts": [
+        "",
+        "call",
+        "generic_arg"
+      ]
+    },
+    {
+      "source": "backend_app_engine_init",
+      "target": "backend_app_engine_models",
+      "edge_count": 2,
+      "relations": [
+        "imports_from",
+        "re_exports"
+      ],
+      "source_files": [
+        "backend/app/engine/__init__.py"
+      ],
+      "source_locations": [
+        "L2"
+      ],
+      "contexts": [
+        "export",
+        "import"
+      ]
+    },
+    {
+      "source": "backend_app_engine_init",
+      "target": "backend_app_engine_detector",
+      "edge_count": 2,
+      "relations": [
+        "imports_from",
+        "re_exports"
+      ],
+      "source_files": [
+        "backend/app/engine/__init__.py"
+      ],
+      "source_locations": [
+        "L10"
+      ],
+      "contexts": [
+        "export",
+        "import"
+      ]
+    },
+    {
+      "source": "backend_app_engine_init",
+      "target": "backend_app_engine_risk_engine",
+      "edge_count": 2,
+      "relations": [
+        "imports_from",
+        "re_exports"
+      ],
+      "source_files": [
+        "backend/app/engine/__init__.py"
+      ],
+      "source_locations": [
+        "L11"
+      ],
+      "contexts": [
+        "export",
+        "import"
+      ]
+    },
+    {
+      "source": "backend_app_engine_init",
+      "target": "backend_app_engine_simulation",
+      "edge_count": 2,
+      "relations": [
+        "imports_from",
+        "re_exports"
+      ],
+      "source_files": [
+        "backend/app/engine/__init__.py"
+      ],
+      "source_locations": [
+        "L12"
+      ],
+      "contexts": [
+        "export",
+        "import"
+      ]
+    }
+  ]
+}

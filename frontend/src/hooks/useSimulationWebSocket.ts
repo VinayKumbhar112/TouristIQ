@@ -1,11 +1,14 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
 import type { SimulationState } from '../types';
+import { apiUrl, officerHeaders, wsUrl } from '../config';
 
-export function useSimulationWebSocket() {
+export function useSimulationWebSocket(enabled = true) {
   const [data, setData] = useState<SimulationState | null>(null);
   const [isConnected, setIsConnected] = useState<boolean>(false);
   const wsRef = useRef<WebSocket | null>(null);
   const reconnectTimeoutRef = useRef<number | null>(null);
+  const disposedRef = useRef(false);
+  const connectRef = useRef<() => void>(() => undefined);
 
   const parseAndSetPayload = useCallback((payload: any) => {
     setData({
@@ -28,7 +31,7 @@ export function useSimulationWebSocket() {
 
   const refreshState = useCallback(async () => {
     try {
-      const res = await fetch('http://localhost:8000/api/state');
+      const res = await fetch(apiUrl('/api/state'), { headers: officerHeaders() });
       if (res.ok) {
         const payload = await res.json();
         parseAndSetPayload(payload);
@@ -41,15 +44,37 @@ export function useSimulationWebSocket() {
   }, [parseAndSetPayload]);
 
   const connect = useCallback(() => {
-    const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-    const wsUrl = `${protocol}//${window.location.hostname}:8000/ws`;
+    void (async () => {
+      let ticket: string | null = null;
+      try {
+        const response = await fetch(apiUrl('/api/officer/ws-ticket'), {
+          method: 'POST',
+          headers: officerHeaders(),
+        });
+        if (response.ok) {
+          const payload = (await response.json()) as { ticket?: string };
+          ticket = payload.ticket ?? null;
+        }
+      } catch (error) {
+        console.error('Failed to obtain WebSocket ticket:', error);
+      }
+      if (disposedRef.current) return;
 
-    try {
-      const socket = new WebSocket(wsUrl);
-      wsRef.current = socket;
+      // Never put the long-lived officer access token in the WebSocket URL.
+      // If ticket issuance fails, the server will reject this connection when
+      // officer authentication is required and the normal retry loop applies.
+      const socketBase = wsUrl('/ws');
+      const socketUrl = ticket
+        ? `${socketBase}${socketBase.includes('?') ? '&' : '?'}ticket=${encodeURIComponent(ticket)}`
+        : socketBase;
+
+      try {
+        const socket = new WebSocket(socketUrl);
+        wsRef.current = socket;
 
       socket.onopen = () => {
         setIsConnected(true);
+        void refreshState();
       };
 
       socket.onmessage = (event) => {
@@ -65,26 +90,34 @@ export function useSimulationWebSocket() {
 
       socket.onclose = () => {
         setIsConnected(false);
-        reconnectTimeoutRef.current = window.setTimeout(connect, 2000);
+        if (!disposedRef.current) {
+          reconnectTimeoutRef.current = window.setTimeout(() => connectRef.current(), 2000);
+        }
       };
 
-      socket.onerror = () => {
-        socket.close();
-      };
-    } catch (e) {
-      console.error("WS connection error:", e);
-      reconnectTimeoutRef.current = window.setTimeout(connect, 3000);
-    }
-  }, [parseAndSetPayload]);
+        socket.onerror = () => {
+          socket.close();
+        };
+      } catch (e) {
+        console.error("WS connection error:", e);
+        if (!disposedRef.current) {
+          reconnectTimeoutRef.current = window.setTimeout(() => connectRef.current(), 3000);
+        }
+      }
+    })();
+  }, [parseAndSetPayload, refreshState]);
 
   useEffect(() => {
-    refreshState();
+    if (!enabled) return;
+    disposedRef.current = false;
+    connectRef.current = connect;
     connect();
     return () => {
+      disposedRef.current = true;
       if (reconnectTimeoutRef.current) clearTimeout(reconnectTimeoutRef.current);
       if (wsRef.current) wsRef.current.close();
     };
-  }, [connect, refreshState]);
+  }, [connect, enabled, refreshState]);
 
   return { data, isConnected, refreshState };
 }

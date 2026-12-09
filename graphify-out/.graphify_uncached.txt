@@ -1,0 +1,13 @@
+/home/sujal/Desktop/TouristIQ/README.md
+/home/sujal/Desktop/TouristIQ/frontend/README.md
+/home/sujal/Desktop/TouristIQ/frontend/index.html
+/home/sujal/Desktop/TouristIQ/tourist_app/.expo/README.md
+/home/sujal/Desktop/TouristIQ/tourist_app/README.md
+/home/sujal/Desktop/TouristIQ/tourist_app/docs/ANDROID_IOS_SETUP.md
+/home/sujal/Desktop/TouristIQ/tourist_app/docs/BACKEND_CONTRACT.md
+/home/sujal/Desktop/TouristIQ/tourist_app/docs/PERMISSIONS_AND_BUILDS.md
+/home/sujal/Desktop/TouristIQ/frontend/public/favicon.svg
+/home/sujal/Desktop/TouristIQ/frontend/public/icons.svg
+/home/sujal/Desktop/TouristIQ/frontend/src/assets/hero.png
+/home/sujal/Desktop/TouristIQ/frontend/src/assets/react.svg
+/home/sujal/Desktop/TouristIQ/frontend/src/assets/vite.svg

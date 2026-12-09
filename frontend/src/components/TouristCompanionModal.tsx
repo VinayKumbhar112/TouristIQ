@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import type { TouristProfile, Incident } from '../types';
 import { ShieldCheck, AlertCircle, Check, Compass, Radio, MapPin, AlertTriangle } from 'lucide-react';
+import { apiUrl, officerHeaders } from '../config';
 
 interface TouristCompanionModalProps {
   tourist: TouristProfile | null;
@@ -48,9 +49,9 @@ export const TouristCompanionModal: React.FC<TouristCompanionModalProps> = ({
         ? 'I am safe and on the marked trail.' 
         : (guidanceNote.trim() || 'Need route guidance near Vasota Fort trail');
         
-      const res = await fetch(`http://localhost:8000/api/tourists/${tourist.tourist_id}/safety-check`, {
+      const res = await fetch(apiUrl(`/api/tourists/${tourist.tourist_id}/safety-check`), {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: officerHeaders({ 'Content-Type': 'application/json' }),
         body: JSON.stringify({ is_safe: isSafe, message: msg })
       });
       
@@ -75,9 +76,9 @@ export const TouristCompanionModal: React.FC<TouristCompanionModalProps> = ({
   const handleTriggerSOS = async () => {
     setLoading(true);
     try {
-      await fetch(`http://localhost:8000/api/simulation/scenarios/run`, {
+      await fetch(apiUrl('/api/simulation/scenarios/run'), {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: officerHeaders({ 'Content-Type': 'application/json' }),
         body: JSON.stringify({ scenario_name: 'sos_immediate', tourist_id: tourist.tourist_id })
       });
       setStatusMessage('CRITICAL SOS TRANSMITTED! Rescue squads alerted.');

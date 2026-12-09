@@ -67,6 +67,7 @@ class AnomalyDetector:
             "signal_delay_seconds": max(0.0, current_sim_time - gps.timestamp),
             "signal_status": "NORMAL"
         }
+        evidence["accuracy_meters"] = gps.accuracy_meters
 
         # 1. SOS check
         if gps.is_sos_pressed:

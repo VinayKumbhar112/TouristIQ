@@ -1,0 +1,14 @@
+{
+  "runs": [
+    {
+      "date": "2026-12-02T15:22:59.225868+00:00",
+      "files": 127,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "token_usage_available": false,
+      "note": "Host agent usage unavailable; zero values are placeholders."
+    }
+  ],
+  "total_input_tokens": 0,
+  "total_output_tokens": 0
+}

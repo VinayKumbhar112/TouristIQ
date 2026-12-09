@@ -1,0 +1,34 @@
+.touristiq-safe-marker,
+.touristiq-current-marker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: transparent;
+}
+
+.touristiq-safe-marker span {
+  display: flex;
+  width: 28px;
+  height: 28px;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid #ffffff;
+  border-radius: 50%;
+  background: #166534;
+  box-shadow: 0 3px 8px rgba(15, 23, 42, 0.28);
+  color: #ffffff;
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.touristiq-current-marker span {
+  display: block;
+  width: 16px;
+  height: 16px;
+  border: 3px solid #ffffff;
+  border-radius: 50%;
+  background: #0369a1;
+  box-shadow: 0 0 0 7px rgba(3, 105, 161, 0.2), 0 3px 8px rgba(15, 23, 42, 0.28);
+}

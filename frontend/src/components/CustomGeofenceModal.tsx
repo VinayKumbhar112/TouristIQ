@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { X, ShieldAlert, Compass, Plus, Trash2, MapPin, CheckCircle2 } from 'lucide-react';
 import type { Geofence, Coordinates } from '../types';
+import { apiUrl, officerHeaders } from '../config';
 
 interface CustomGeofenceModalProps {
   isOpen: boolean;
@@ -96,9 +97,9 @@ export const CustomGeofenceModal: React.FC<CustomGeofenceModalProps> = ({
 
     setIsSubmitting(true);
     try {
-      const res = await fetch('http://localhost:8000/api/geofences', {
+      const res = await fetch(apiUrl('/api/geofences'), {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: officerHeaders({ 'Content-Type': 'application/json' }),
         body: JSON.stringify(payload)
       });
 

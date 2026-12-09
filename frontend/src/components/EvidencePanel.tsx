@@ -14,6 +14,7 @@ import {
   CheckCircle2
 } from 'lucide-react';
 import { SeverityBadge } from './DesignSystemUI';
+import { apiUrl, officerHeaders } from '../config';
 
 interface EvidencePanelProps {
   incident: Incident | null;
@@ -43,7 +44,7 @@ export const EvidencePanel: React.FC<EvidencePanelProps> = ({
 
   useEffect(() => {
     if (incident?.incident_id) {
-      fetch(`http://localhost:8000/api/incidents/${incident.incident_id}/recommended-units`)
+      fetch(apiUrl(`/api/incidents/${incident.incident_id}/recommended-units`), { headers: officerHeaders() })
         .then(res => res.json())
         .then(data => {
           setRecommendedUnits(data || []);
@@ -77,9 +78,9 @@ export const EvidencePanel: React.FC<EvidencePanelProps> = ({
   const handleAcknowledge = async () => {
     setLoading(true);
     try {
-      await fetch(`http://localhost:8000/api/incidents/${incident.incident_id}/acknowledge`, {
+      await fetch(apiUrl(`/api/incidents/${incident.incident_id}/acknowledge`), {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: officerHeaders({ 'Content-Type': 'application/json' }),
         body: JSON.stringify({ officer_id: 'DISPATCH-HQ-01', note: officerNote || 'Acknowledged by Control Room' })
       });
       setOfficerNote('');
@@ -95,9 +96,9 @@ export const EvidencePanel: React.FC<EvidencePanelProps> = ({
     if (!selectedUnitId) return;
     setLoading(true);
     try {
-      await fetch(`http://localhost:8000/api/incidents/${incident.incident_id}/assign`, {
+      await fetch(apiUrl(`/api/incidents/${incident.incident_id}/assign`), {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: officerHeaders({ 'Content-Type': 'application/json' }),
         body: JSON.stringify({ officer_id: 'DISPATCH-HQ-01', unit_id: selectedUnitId })
       });
       onRefresh();
@@ -111,9 +112,9 @@ export const EvidencePanel: React.FC<EvidencePanelProps> = ({
   const handleDispatch = async () => {
     setLoading(true);
     try {
-      await fetch(`http://localhost:8000/api/incidents/${incident.incident_id}/dispatch`, {
+      await fetch(apiUrl(`/api/incidents/${incident.incident_id}/dispatch`), {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: officerHeaders({ 'Content-Type': 'application/json' }),
         body: JSON.stringify({ officer_id: 'DISPATCH-HQ-01', eta_minutes: 12 })
       });
       onRefresh();
@@ -127,9 +128,9 @@ export const EvidencePanel: React.FC<EvidencePanelProps> = ({
   const handleResolve = async () => {
     setLoading(true);
     try {
-      await fetch(`http://localhost:8000/api/incidents/${incident.incident_id}/resolve`, {
+      await fetch(apiUrl(`/api/incidents/${incident.incident_id}/resolve`), {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: officerHeaders({ 'Content-Type': 'application/json' }),
         body: JSON.stringify({ officer_id: 'DISPATCH-HQ-01', summary: resolutionSummary || 'Tourist rescued safely.' })
       });
       setShowResolveModal(false);
@@ -145,9 +146,9 @@ export const EvidencePanel: React.FC<EvidencePanelProps> = ({
   const handleFalseAlarm = async () => {
     setLoading(true);
     try {
-      await fetch(`http://localhost:8000/api/incidents/${incident.incident_id}/false-alarm`, {
+      await fetch(apiUrl(`/api/incidents/${incident.incident_id}/false-alarm`), {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: officerHeaders({ 'Content-Type': 'application/json' }),
         body: JSON.stringify({ officer_id: 'DISPATCH-HQ-01', reason: falseAlarmReason || 'Tourist was simply taking rest at designated tea stall.' })
       });
       setShowFalseAlarmModal(false);
@@ -164,9 +165,9 @@ export const EvidencePanel: React.FC<EvidencePanelProps> = ({
     if (!guidanceAdvisoryText.trim() || !incident) return;
     setLoading(true);
     try {
-      await fetch(`http://localhost:8000/api/incidents/${incident.incident_id}/transmit-guidance`, {
+      await fetch(apiUrl(`/api/incidents/${incident.incident_id}/transmit-guidance`), {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: officerHeaders({ 'Content-Type': 'application/json' }),
         body: JSON.stringify({
           officer_id: 'OFFICER-SATARA-HQ',
           guidance_message: guidanceAdvisoryText

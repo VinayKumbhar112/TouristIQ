@@ -87,6 +87,10 @@ class IncidentStore:
     def get_incident(self, incident_id: str) -> Optional[Incident]:
         return self.incidents.get(incident_id)
 
+    def delete_incidents_for_tourist(self, tourist_id: str) -> None:
+        self.incidents = {key: item for key, item in self.incidents.items() if item.tourist_id != tourist_id}
+        self._save_to_disk()
+
     def list_incidents(self, status: Optional[str] = None) -> List[Incident]:
         items = list(self.incidents.values())
         if status:

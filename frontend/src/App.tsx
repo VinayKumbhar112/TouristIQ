@@ -9,14 +9,31 @@ import { CustomGeofenceModal } from './components/CustomGeofenceModal';
 import { ControlRoomSidebar, type NavSection } from './components/ControlRoomSidebar';
 import { ModuleViews } from './components/ModuleViews';
 import type { Incident } from './types';
+import { apiUrl, officerHeaders } from './config';
+import { useOfficerAuth } from './auth';
 
 export function App() {
-  const { data: simState, isConnected, refreshState } = useSimulationWebSocket();
+  const auth = useOfficerAuth();
+  const { data: simState, isConnected, refreshState } = useSimulationWebSocket(!auth.configured || auth.authenticated);
   const [activeSection, setActiveSection] = useState<NavSection>('COMMAND');
   const [selectedIncidentId, setSelectedIncidentId] = useState<string | null>(null);
   const [selectedTouristId, setSelectedTouristId] = useState<string | null>(null);
   const [isCompanionOpen, setIsCompanionOpen] = useState<boolean>(false);
   const [isGeofenceModalOpen, setIsGeofenceModalOpen] = useState<boolean>(false);
+
+  if (auth.configured && !auth.authenticated) {
+    return (
+      <main className="flex min-h-screen items-center justify-center bg-[#F4F7FB] p-6 text-[#1D2939]">
+        <section className="w-full max-w-md rounded-2xl bg-white p-8 shadow-xl">
+          <h1 className="text-2xl font-bold">TouristIQ Command Centre</h1>
+          <p className="mt-3 text-sm text-slate-600">Sign in with your authorised officer identity to access live incidents.</p>
+          <button className="mt-6 w-full rounded-xl bg-[#145DA0] px-4 py-3 font-semibold text-white" onClick={() => void auth.beginLogin()}>
+            Sign in with organisation account
+          </button>
+        </section>
+      </main>
+    );
+  }
 
   // Synchronize selected incident with live simulation state
   const activeIncident: Incident | null = selectedIncidentId
@@ -44,9 +61,9 @@ export function App() {
 
   const handleTriggerScenario = async (scenarioName: string) => {
     try {
-      await fetch('http://localhost:8000/api/simulation/scenarios/run', {
+      await fetch(apiUrl('/api/simulation/scenarios/run'), {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: officerHeaders({ 'Content-Type': 'application/json' }),
         body: JSON.stringify({
           scenario_name: scenarioName,
           tourist_id: selectedTouristId || 'T-101'
@@ -60,9 +77,9 @@ export function App() {
 
   const handleStageAction = async (action: string, stage?: number) => {
     try {
-      await fetch('http://localhost:8000/api/simulation/scenarios/trekking/stage', {
+      await fetch(apiUrl('/api/simulation/scenarios/trekking/stage'), {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: officerHeaders({ 'Content-Type': 'application/json' }),
         body: JSON.stringify({ action, stage })
       });
       setSelectedTouristId('T-101');
@@ -74,8 +91,9 @@ export function App() {
 
   const handleDeleteGeofence = async (geofenceId: string) => {
     try {
-      await fetch(`http://localhost:8000/api/geofences/${geofenceId}`, {
-        method: 'DELETE'
+      await fetch(apiUrl(`/api/geofences/${geofenceId}`), {
+        method: 'DELETE',
+        headers: officerHeaders()
       });
       await refreshState();
     } catch (e) {
@@ -85,12 +103,31 @@ export function App() {
 
   const handleResetGeofences = async () => {
     try {
-      await fetch('http://localhost:8000/api/geofences/reset', {
-        method: 'POST'
+      await fetch(apiUrl('/api/geofences/reset'), {
+        method: 'POST',
+        headers: officerHeaders()
       });
       await refreshState();
     } catch (e) {
       console.error(e);
+    }
+  };
+
+  const handleExportAudit = async () => {
+    try {
+      const response = await fetch(apiUrl('/api/incidents/export'), {
+        headers: officerHeaders(),
+      });
+      if (!response.ok) throw new Error(`Audit export failed (${response.status})`);
+      const blob = await response.blob();
+      const url = URL.createObjectURL(blob);
+      const anchor = document.createElement('a');
+      anchor.href = url;
+      anchor.download = `touristiq-incident-audit-${new Date().toISOString().replace(/[:.]/g, '-')}.json`;
+      anchor.click();
+      URL.revokeObjectURL(url);
+    } catch (error) {
+      console.error(error);
     }
   };
 
@@ -121,6 +158,7 @@ export function App() {
             onTriggerScenario={handleTriggerScenario}
             onOpenTouristCompanion={() => setIsCompanionOpen(true)}
             onStageAction={handleStageAction}
+            onExportAudit={handleExportAudit}
           />
 
           {/* Tourist Companion Modal */}
